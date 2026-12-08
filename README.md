@@ -86,7 +86,7 @@ seen.
 - Portable ledger file that survives CI cache eviction
 - Fault isolation per rule, with partial-run reporting
 - JSON and Markdown reports plus a GitHub job summary
-- 254 offline tests at roughly 88% branch coverage, Ruff lint/format, Actionlint-validated workflows
+- 259 offline tests at roughly 88% branch coverage, Ruff lint/format, Actionlint-validated workflows
 - Optional token-protected dashboard (Flask + Waitress) with live logs, searchable listings, price
   history, the alert ledger and a validated YAML editor — vanilla front end, no build step
 
