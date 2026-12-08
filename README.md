@@ -44,9 +44,10 @@ GitHub Actions cron (every 6 hours)
         └── portable ledger + JSON/Markdown reports + job summary artifact
 ```
 
-**Extract.** Each rule in `config/config.yaml` names a source format — `greenhouse_json`,
-`steam_json`, or `generic_html` with CSS selectors. The HTTP client applies timeouts, retries with
-exponential backoff, a minimum delay per host, a response-size cap and a 2,000-listing ceiling.
+**Extract.** Each rule in `config/config.yaml` names a source format - `greenhouse_json`,
+`ashby_json`, `steam_appdetails`, or `generic_html` with CSS selectors. The HTTP client applies
+timeouts, retries with exponential backoff, a minimum delay per host, a response-size cap and a
+2,000-listing ceiling.
 
 **Normalize.** This is where most of the domain knowledge lives: currency symbols and codes,
 thousands separators, price ranges, annualisation of salary figures, ISO/RFC/relative dates, HTML
@@ -70,7 +71,8 @@ seen.
 
 | Source | Type | Format | Notes |
 | --- | --- | --- | --- |
-| Greenhouse job boards | Jobs | JSON | Keyless public APIs (Ozow, Entersekt, Luno) |
+| Greenhouse job boards | Jobs | JSON | Keyless public APIs (Entersekt, Luno) |
+| Ashby job boards | Jobs | JSON | Keyless public API (Ozow) |
 | Steam app details | Prices | JSON | ZAR store prices (`cc=za`), discounts, F2P detection |
 | Any product page | Prices | HTML + selectors | `generic_html` with item/title/price selectors |
 

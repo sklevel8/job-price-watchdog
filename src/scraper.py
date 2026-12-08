@@ -387,6 +387,94 @@ def parse_greenhouse_json(payload: bytes | str) -> list[Listing]:
     return listings[:MAX_LISTINGS_PER_RULE]
 
 
+def _ashby_company(job_url: str) -> str:
+    """Derive the employer name from the board slug in an Ashby job URL."""
+
+    parts = [part for part in urlsplit(job_url).path.split("/") if part]
+    if parts:
+        return parts[0].replace("-", " ").replace("_", " ").title()
+    return "Ashby"
+
+
+def parse_ashby_json(payload: bytes | str) -> list[Listing]:
+    """Parse a public Ashby job-board response for a single company board.
+
+    Ashby boards (``https://jobs.ashbyhq.com/<board>``) are backed by a keyless
+    JSON endpoint.  Entries marked ``isListed: false`` are drafts and must not
+    surface in alerts.
+    """
+
+    data = _load_json(payload, "ashby")
+    if not isinstance(data, dict):
+        raise ParseError("ashby payload must be a JSON object")
+    jobs = data.get("jobs")
+    if not isinstance(jobs, list):
+        raise ParseError("ashby payload must contain a jobs array")
+
+    listings: list[Listing] = []
+    seen: set[str] = set()
+    for item in jobs:
+        if not isinstance(item, dict) or item.get("isListed") is False:
+            continue
+        title = clean_text(item.get("title") or "")
+        raw_url = item.get("jobUrl") or item.get("applyUrl")
+        if not title or not isinstance(raw_url, str) or not raw_url.strip():
+            continue
+        url = raw_url.strip()
+        external_id = clean_text(str(item.get("id") or "")) or url
+        if not external_id or external_id in seen:
+            continue
+        seen.add(external_id)
+
+        location = clean_text(item.get("location") or "") or None
+        secondary: list[str] = []
+        for entry in item.get("secondaryLocations") or []:
+            if isinstance(entry, dict):
+                name = clean_text(entry.get("location") or "")
+            else:
+                name = clean_text(entry)
+            if name:
+                secondary.append(name)
+        workplace = clean_text(item.get("workplaceType") or "") or None
+        remote = True if item.get("isRemote") is True or workplace == "Remote" else None
+        department = clean_text(item.get("department") or "") or None
+        team = clean_text(item.get("team") or "") or None
+        tags = tuple(dict.fromkeys(tag for tag in ("ashby", department, team) if tag))
+        description = truncate(
+            strip_html(item.get("descriptionHtml") or "")
+            or clean_text(item.get("descriptionPlain") or ""),
+            2_000,
+        )
+        listings.append(
+            Listing(
+                kind="job",
+                source="ashby",
+                external_id=f"ashby:{external_id}",
+                title=title,
+                url=canonical_url(url) or url,
+                company=_ashby_company(url),
+                location=location,
+                remote=remote,
+                description=description,
+                tags=tags,
+                posted_at=parse_datetime(item.get("publishedAt")),
+                raw={
+                    "id": item.get("id"),
+                    "department": department,
+                    "team": team,
+                    "employment_type": item.get("employmentType"),
+                    "workplace_type": workplace,
+                    "secondary_locations": secondary,
+                    "apply_url": item.get("applyUrl"),
+                },
+            )
+        )
+
+    if not listings:
+        raise ParseError("ashby board contained no usable jobs")
+    return listings[:MAX_LISTINGS_PER_RULE]
+
+
 def parse_steam_appdetails_json(
     payload: bytes | str,
     *,
@@ -547,6 +635,10 @@ def fetch_listings(
     if source.format == "greenhouse_json":
         response = client.get(source.url, params=source.params)
         return parse_greenhouse_json(response.content)
+
+    if source.format == "ashby_json":
+        response = client.get(source.url, params=source.params)
+        return parse_ashby_json(response.content)
 
     if source.format == "books_toscrape":
         listings: list[Listing] = []

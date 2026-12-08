@@ -20,14 +20,15 @@ notifications:
   request_timeout_seconds: 10
 
 rules:
-  # South African tech employers with public Greenhouse job boards.
-  # Greenhouse's job API is keyless and returns canonical job URLs.
+  # South African tech employers with public job boards.
+  # Ashby and Greenhouse both expose keyless JSON APIs with canonical job URLs.
+  # Ozow moved off Greenhouse to Ashby, so its rule uses ashby_json.
   - name: ozow-jobs
     kind: job
     enabled: true
     source:
-      format: greenhouse_json
-      url: https://boards-api.greenhouse.io/v1/boards/ozow/jobs
+      format: ashby_json
+      url: https://api.ashbyhq.com/posting-api/job-board/ozow
     match:
       keywords: []
       exclude_keywords: [intern, internship]

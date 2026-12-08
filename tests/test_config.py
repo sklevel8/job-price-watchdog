@@ -131,6 +131,16 @@ def test_hn_params_and_generic_selectors(tmp_path: Path) -> None:
     assert config.rules[1].match.currency == "GBP"
 
 
+def test_ashby_source_is_a_job_source(tmp_path: Path) -> None:
+    data = base_data()
+    data["rules"][0]["source"] = {
+        "format": "ashby_json",
+        "url": "https://api.ashbyhq.com/posting-api/job-board/ozow",
+    }
+    config = load_config(write_config(tmp_path, data))
+    assert config.rules[0].source.format == "ashby_json"
+
+
 def test_enabled_false_is_allowed_with_another_rule(tmp_path: Path) -> None:
     data = base_data()
     data["rules"][0]["enabled"] = False

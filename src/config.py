@@ -25,16 +25,18 @@ SOURCE_FORMATS = {
     "remoteok_json",
     "hn_algolia_json",
     "greenhouse_json",
+    "ashby_json",
     "books_toscrape",
     "steam_appdetails",
     "generic_html",
 }
-JOB_FORMATS = {"remoteok_json", "hn_algolia_json", "greenhouse_json"}
+JOB_FORMATS = {"remoteok_json", "hn_algolia_json", "greenhouse_json", "ashby_json"}
 PRICE_FORMATS = {"books_toscrape", "steam_appdetails", "generic_html"}
 ALLOWED_SOURCE_KEYS = {
     "remoteok_json": {"format", "url"},
     "hn_algolia_json": {"format", "url", "params"},
     "greenhouse_json": {"format", "url", "params"},
+    "ashby_json": {"format", "url", "params"},
     "books_toscrape": {"format", "url", "max_pages"},
     "steam_appdetails": {"format", "url", "params"},
     "generic_html": {

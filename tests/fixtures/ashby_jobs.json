@@ -1,0 +1,64 @@
+{
+  "apiVersion": "1.0",
+  "jobs": [
+    {
+      "id": "a1021dc6-60a2-4d4e-bbb8-f6710ded7112",
+      "title": "Software Engineer ",
+      "department": "Technology",
+      "team": "Technology",
+      "employmentType": "FullTime",
+      "location": "Cape Town",
+      "secondaryLocations": [
+        {
+          "location": "Johannesburg",
+          "address": null
+        }
+      ],
+      "publishedAt": "2026-06-02T11:04:57.528+00:00",
+      "isListed": true,
+      "isRemote": null,
+      "workplaceType": "Hybrid",
+      "address": null,
+      "jobUrl": "https://jobs.ashbyhq.com/ozow/a1021dc6-60a2-4d4e-bbb8-f6710ded7112",
+      "applyUrl": "https://jobs.ashbyhq.com/ozow/a1021dc6-60a2-4d4e-bbb8-f6710ded7112/application",
+      "descriptionHtml": "<p>Build payment rails.</p>",
+      "descriptionPlain": "Build payment rails."
+    },
+    {
+      "id": "4a2aa837-9701-4bbf-87f7-f35a31e8b466",
+      "title": "Senior Data Engineer",
+      "department": "Technology",
+      "team": "Data",
+      "employmentType": "FullTime",
+      "location": "Remote",
+      "secondaryLocations": [],
+      "publishedAt": "2026-05-01T08:00:00.000+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": null,
+      "jobUrl": "https://jobs.ashbyhq.com/ozow/4a2aa837-9701-4bbf-87f7-f35a31e8b466",
+      "applyUrl": "https://jobs.ashbyhq.com/ozow/4a2aa837-9701-4bbf-87f7-f35a31e8b466/application",
+      "descriptionHtml": "<p>Own the data platform.</p>",
+      "descriptionPlain": "Own the data platform."
+    },
+    {
+      "id": "dd43fd4a-76e7-43c2-beb7-8b03e6c14c80",
+      "title": "Merchant Acquisition Specialist",
+      "department": "Commercial",
+      "team": "Commercial",
+      "employmentType": "FullTime",
+      "location": "Cape Town",
+      "secondaryLocations": [],
+      "publishedAt": "2026-12-02T06:23:16.017+00:00",
+      "isListed": false,
+      "isRemote": false,
+      "workplaceType": "Hybrid",
+      "address": null,
+      "jobUrl": "https://jobs.ashbyhq.com/ozow/dd43fd4a-76e7-43c2-beb7-8b03e6c14c80",
+      "applyUrl": "https://jobs.ashbyhq.com/ozow/dd43fd4a-76e7-43c2-beb7-8b03e6c14c80/application",
+      "descriptionHtml": "<p>Hidden from the board.</p>",
+      "descriptionPlain": "Hidden from the board."
+    }
+  ]
+}

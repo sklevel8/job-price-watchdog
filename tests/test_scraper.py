@@ -16,6 +16,7 @@ from scraper import (
     HttpClient,
     ParseError,
     fetch_listings,
+    parse_ashby_json,
     parse_books_catalog_html,
     parse_generic_html_page,
     parse_greenhouse_json,
@@ -258,6 +259,40 @@ def test_greenhouse_empty_board_is_parse_error() -> None:
 
 
 # ---------------------------------------------------------------------------
+# Ashby job boards
+# ---------------------------------------------------------------------------
+
+
+def test_ashby_parses_listed_jobs_and_skips_drafts() -> None:
+    listings = parse_ashby_json(fixture_bytes("ashby_jobs.json"))
+    assert len(listings) == 2
+    first, second = listings
+    assert first.title == "Software Engineer"
+    assert first.company == "Ozow"
+    assert first.location == "Cape Town"
+    assert first.remote is None
+    assert first.url == "https://jobs.ashbyhq.com/ozow/a1021dc6-60a2-4d4e-bbb8-f6710ded7112"
+    assert first.external_id == "ashby:a1021dc6-60a2-4d4e-bbb8-f6710ded7112"
+    assert first.posted_at is not None
+    assert first.tags == ("ashby", "Technology")
+    assert first.description == "Build payment rails."
+    assert first.raw["secondary_locations"] == ["Johannesburg"]
+    assert second.title == "Senior Data Engineer"
+    assert second.remote is True
+    assert second.tags == ("ashby", "Technology", "Data")
+
+
+def test_ashby_requires_a_jobs_array() -> None:
+    with pytest.raises(ParseError, match="jobs array"):
+        parse_ashby_json(b'{"apiVersion": "1.0"}')
+
+
+def test_ashby_empty_board_is_parse_error() -> None:
+    with pytest.raises(ParseError, match="no usable jobs"):
+        parse_ashby_json(b'{"jobs": []}')
+
+
+# ---------------------------------------------------------------------------
 # Books to Scrape
 # ---------------------------------------------------------------------------
 
@@ -441,6 +476,17 @@ def test_fetch_greenhouse_dispatch() -> None:
     session = FakeSession([FakeResponse(fixture_bytes("greenhouse_jobs.json"), url=source.url)])
     listings = fetch_listings(source, http_client(session))
     assert len(listings) == 2
+    assert session.calls[0]["url"] == source.url
+
+
+def test_fetch_ashby_dispatch() -> None:
+    source = SourceSettings(
+        format="ashby_json",
+        url="https://api.ashbyhq.com/posting-api/job-board/ozow",
+    )
+    session = FakeSession([FakeResponse(fixture_bytes("ashby_jobs.json"), url=source.url)])
+    listings = fetch_listings(source, http_client(session))
+    assert [listing.title for listing in listings] == ["Software Engineer", "Senior Data Engineer"]
     assert session.calls[0]["url"] == source.url
 
 
